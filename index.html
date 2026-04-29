@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ByteToCode — Learn to Code, Build Your Future</title>
+  <meta name="description" content="ByteToCode offers hands-on coding and tech courses in Bangladesh. Learn Python, Data Science, Web Development and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Variables ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E8611A;
+      --orange-light: #F07A3A;
+      --orange-glow: rgba(232, 97, 26, 0.15);
+      --black: #111111;
+      --dark: #1A1A1A;
+      --dark-card: #212121;
+      --dark-border: #2A2A2A;
+      --gray: #999999;
+      --gray-light: #CCCCCC;
+      --white: #FFFFFF;
+      --off-white: #F5F5F5;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --max-width: 1080px;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(17, 17, 17, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-light);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--orange-light);
+      transform: translateY(-1px);
+    }
+
+    /* Mobile menu */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 140px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--gray-light);
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .hero-badge .live-dot {
+      width: 6px;
+      height: 6px;
+      background: #4CAF50;
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .hero h1 span {
+      color: var(--orange);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232, 97, 26, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--dark-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gray);
+      transform: translateY(-2px);
+    }
+
+    /* ── Stats ── */
+    .stats {
+      padding: 40px 0;
+      border-top: 1px solid var(--dark-border);
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--orange);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    /* ── Section Headers ── */
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── Courses ── */
+    .courses {
+      padding: 80px 0;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .course-card {
+      background: var(--dark);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange);
+    }
+
+    .course-poster {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: var(--dark-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-poster-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .course-poster-placeholder .icon {
+      font-size: 2.5rem;
+      opacity: 0.6;
+    }
+
+    .course-body {
+      padding: 24px;
+    }
+
+    .course-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .course-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--orange-glow);
+      color: var(--orange);
+    }
+
+    .course-tag.upcoming {
+      background: rgba(76, 175, 80, 0.15);
+      color: #4CAF50;
+    }
+
+    .course-date {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .course-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .course-desc {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .course-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .course-price {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .course-price .currency {
+      font-size: 0.8rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    .btn-enroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-enroll:hover {
+      background: var(--orange-light);
+      transform: translateY(-1px);
+    }
+
+    /* ── How It Works ── */
+    .how-it-works {
+      padding: 80px 0;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      counter-reset: step;
+    }
+
+    .step {
+      counter-increment: step;
+      position: relative;
+      padding: 28px;
+      background: var(--dark);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius);
+    }
+
+    .step::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--orange);
+      opacity: 0.4;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ── Payment Info ── */
+    .payment-section {
+      padding: 80px 0;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .payment-box {
+      background: var(--dark);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .payment-info h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .payment-info p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .payment-method {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .payment-method:hover {
+      border-color: var(--orange);
+    }
+
+    .payment-method .pm-icon {
+      width: 44px;
+      height: 44px;
+      background: #E2136E;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.65rem;
+      color: white;
+      letter-spacing: -0.02em;
+    }
+
+    .payment-method .pm-details h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .payment-method .pm-details p {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin: 0;
+    }
+
+    /* ── Contact / CTA ── */
+    .cta-section {
+      padding: 80px 0;
+      text-align: center;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .cta-section p {
+      font-size: 1rem;
+      color: var(--gray);
+      margin-bottom: 28px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--dark);
+      border: 1px solid var(--dark-border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-light);
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    .contact-link svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--dark-border);
+      text-align: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* ── bKash Modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--dark);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius);
+      padding: 36px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .modal h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal .modal-course {
+      font-size: 0.9rem;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    .modal .bkash-steps {
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .modal .bkash-steps p {
+      font-size: 0.85rem;
+      color: var(--gray-light);
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .modal .bkash-steps p::before {
+      content: attr(data-step);
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .modal .bkash-number {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #E2136E;
+      background: rgba(226, 19, 110, 0.1);
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .modal .btn-close {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      color: var(--gray-light);
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .modal .btn-close:hover { border-color: var(--gray); }
+
+    /* ── Animations ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--dark);
+        border-bottom: 1px solid var(--dark-border);
+        padding: 20px 24px;
+        gap: 16px;
+      }
+
+      .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .stat-number { font-size: 1.5rem; }
+
+      .courses-grid { grid-template-columns: 1fr; }
+
+      .payment-box {
+        grid-template-columns: 1fr;
+        padding: 28px;
+      }
+
+      .steps-grid { grid-template-columns: 1fr; }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ─── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="dot"></span>
+        ByteToCode
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#payment">Payment</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ─── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="live-dot"></span>
+        Enrollment Open for July 2026
+      </div>
+      <h1>
+        From <span>Byte</span> to <span>Code</span>,<br>
+        Build Your Tech Career
+      </h1>
+      <p>
+        Hands-on, project-based courses in programming, data science, and machine learning — designed for beginners in Bangladesh.
+      </p>
+      <div class="hero-actions">
+        <a href="#courses" class="btn btn-primary">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          View Courses
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61572392372355" target="_blank" class="btn btn-secondary">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Follow Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Stats ─── -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="fade-in">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Students Trained</div>
+        </div>
+        <div class="fade-in">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Courses Completed</div>
+        </div>
+        <div class="fade-in">
+          <div class="stat-number">95%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Courses ─── -->
+  <section class="courses" id="courses">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">// upcoming courses</div>
+        <h2 class="section-title">Starting Soon</h2>
+      </div>
+
+      <div class="courses-grid">
+
+        <!-- Course 1 -->
+        <div class="course-card fade-in">
+          <div class="course-poster">
+            <div class="course-poster-placeholder">
+              <div class="icon">🐍</div>
+              <span>Course Poster</span>
+            </div>
+          </div>
+          <div class="course-body">
+            <div class="course-meta">
+              <span class="course-tag upcoming">Enrollment Open</span>
+              <span class="course-date">Starts Jul 10, 2026</span>
+            </div>
+            <h3 class="course-title">Python for Absolute Beginners</h3>
+            <p class="course-desc">
+              Start your coding journey from zero. Learn Python fundamentals, problem solving, and build your first real projects — no prior experience needed.
+            </p>
+            <div class="course-footer">
+              <div class="course-price">
+                ৳2,500 <span class="currency">BDT</span>
+              </div>
+              <button class="btn-enroll" onclick="openPayment('Python for Absolute Beginners', '৳2,500')">
+                Enroll Now →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-card fade-in">
+          <div class="course-poster">
+            <div class="course-poster-placeholder">
+              <div class="icon">📊</div>
+              <span>Course Poster</span>
+            </div>
+          </div>
+          <div class="course-body">
+            <div class="course-meta">
+              <span class="course-tag upcoming">Enrollment Open</span>
+              <span class="course-date">Starts Jul 20, 2026</span>
+            </div>
+            <h3 class="course-title">Data Science with Python</h3>
+            <p class="course-desc">
+              Master pandas, NumPy, and matplotlib. Analyze real datasets, build visualizations, and learn to think like a data scientist — with Bangla explanations.
+            </p>
+            <div class="course-footer">
+              <div class="course-price">
+                ৳3,500 <span class="currency">BDT</span>
+              </div>
+              <button class="btn-enroll" onclick="openPayment('Data Science with Python', '৳3,500')">
+                Enroll Now →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-card fade-in">
+          <div class="course-poster">
+            <div class="course-poster-placeholder">
+              <div class="icon">🤖</div>
+              <span>Course Poster</span>
+            </div>
+          </div>
+          <div class="course-body">
+            <div class="course-meta">
+              <span class="course-tag">Coming Soon</span>
+              <span class="course-date">Starts Aug 5, 2026</span>
+            </div>
+            <h3 class="course-title">Machine Learning Fundamentals</h3>
+            <p class="course-desc">
+              From linear regression to deep learning — understand how ML works, build models with scikit-learn, and work on real-world projects step by step.
+            </p>
+            <div class="course-footer">
+              <div class="course-price">
+                ৳4,000 <span class="currency">BDT</span>
+              </div>
+              <button class="btn-enroll" onclick="openPayment('Machine Learning Fundamentals', '৳4,000')">
+                Enroll Now →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── How It Works ─── -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">// how it works</div>
+        <h2 class="section-title">Simple Steps to Get Started</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step fade-in">
+          <h3>Choose a Course</h3>
+          <p>Browse our upcoming courses and pick the one that matches your goals and skill level.</p>
+        </div>
+        <div class="step fade-in">
+          <h3>Pay via bKash</h3>
+          <p>Complete your enrollment payment securely through bKash — Bangladesh's most trusted mobile payment.</p>
+        </div>
+        <div class="step fade-in">
+          <h3>Join & Learn</h3>
+          <p>Get access to live classes, recordings, assignments, and direct support from your instructor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Payment Section ─── -->
+  <section class="payment-section" id="payment">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">// payment</div>
+        <h2 class="section-title">Easy & Secure Payment</h2>
+      </div>
+
+      <div class="payment-box fade-in">
+        <div class="payment-info">
+          <h3>Pay with bKash</h3>
+          <p>
+            We accept payments through bKash for quick and secure enrollment. Simply send the course fee to our bKash merchant number and share your Transaction ID with us to confirm.
+          </p>
+          <a href="#contact" class="btn btn-primary" style="display:inline-flex;">Confirm Payment →</a>
+        </div>
+        <div class="payment-methods">
+          <div class="payment-method">
+            <div class="pm-icon">bKash</div>
+            <div class="pm-details">
+              <h4>bKash Send Money</h4>
+              <p>Send to our merchant number & share TrxID</p>
+            </div>
+          </div>
+          <div class="payment-method">
+            <div class="pm-icon" style="background: #1C3A6B;">Nagad</div>
+            <div class="pm-details">
+              <h4>Nagad (Coming Soon)</h4>
+              <p>Nagad support will be available shortly</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Contact CTA ─── -->
+  <section class="cta-section" id="contact">
+    <div class="container fade-in">
+      <h2>Ready to Start Learning?</h2>
+      <p>Get in touch with us on any platform — we're happy to help!</p>
+      <div class="contact-links">
+        <a href="https://wa.me/8801560047724" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61572392372355" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a href="mailto:bytetocode@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ─── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">ByteToCode <span style="color:var(--orange)">.</span></div>
+        <div class="footer-copy">© 2026 ByteToCode. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── Payment Modal ─── -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal">
+      <h3>Enroll via bKash</h3>
+      <p class="modal-course" id="modalCourse"></p>
+      <div class="bkash-number" id="modalPrice"></div>
+      <div class="bkash-steps">
+        <p data-step="1.">Open your bKash app</p>
+        <p data-step="2.">Select "Send Money"</p>
+        <p data-step="3.">Send the course fee to:</p>
+      </div>
+      <div class="bkash-number">01797441617</div>
+      <div class="bkash-steps">
+        <p data-step="4.">Send us your Transaction ID via WhatsApp or Facebook to confirm enrollment</p>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:8px;">
+        <a href="https://wa.me/8801560047724 " target="_blank" class="btn-enroll" style="text-decoration:none;">Send TrxID →</a>
+        <button class="btn-close" onclick="closePayment()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Scripts ─── -->
+  <script>
+    // Mobile nav toggle
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Payment modal
+    function openPayment(course, price) {
+      document.getElementById('modalCourse').textContent = course;
+      document.getElementById('modalPrice').textContent = 'Amount: ' + price;
+      document.getElementById('paymentModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePayment() {
+      document.getElementById('paymentModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('paymentModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closePayment();
+    });
+
+    // ESC to close modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePayment();
+    });
+  </script>
+</body>
+</html>
